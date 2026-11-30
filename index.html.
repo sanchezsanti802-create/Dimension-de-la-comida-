@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dimensión de la Comida - Menú</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #090d0a;
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+    /* Pantalla completa para el video del portal */
+    #intro-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: #000;
+      z-index: 9999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: opacity 0.6s ease-out;
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    /* Botones flotantes sobre el video */
+    .btn-flotante {
+      position: absolute;
+      background: rgba(0, 0, 0, 0.7);
+      color: #39ff14;
+      border: 2px solid #39ff14;
+      padding: 10px 16px;
+      border-radius: 25px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      z-index: 10000;
+    }
+    #btn-sonido {
+      top: 20px;
+      left: 20px;
+    }
+    #btn-saltar {
+      bottom: 30px;
+      right: 20px;
+    }
+    /* Contenedor de la carta */
+    #menu-container {
+      display: none;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 15px;
+      text-align: center;
+      animation: aparecer 0.8s ease-in;
+    }
+    #menu-container img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      box-shadow: 0 0 15px rgba(57, 255, 20, 0.3);
+    }
+    @keyframes aparecer {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. VIDEO DEL PORTAL -->
+  <div id="intro-container">
+    <button id="btn-sonido" class="btn-flotante" onclick="activarSonido()">🔊 Activar sonido</button>
+    <button id="btn-saltar" class="btn-flotante" onclick="mostrarMenu()">Saltar intro ➔</button>
+    
+    <video id="portal-video" autoplay muted playsinline>
+      <source src="video.mp4" type="video/mp4">
+      Tu navegador no soporta videos.
+    </video>
+  </div>
+
+  <!-- 2. TU CARTA / MENÚ -->
+  <div id="menu-container">
+    <!-- Si tienes más páginas, copia y pega la línea de abajo cambiando el número -->
+    <img src="menu1.jpg" alt="Carta página 1">
+    <img src="menu2.jpg" alt="Carta página 2">
+  </div>
+
+  <script>
+    const video = document.getElementById('portal-video');
+    const intro = document.getElementById('intro-container');
+    const menu = document.getElementById('menu-container');
+    const btnSonido = document.getElementById('btn-sonido');
+
+    // Cuando el video termina (a los 5 segundos), abre el menú solo
+    video.onended = function() {
+      mostrarMenu();
+    };
+
+    // Respaldo: si por señal lenta el video no arranca en 7 segundos, muestra el menú igual
+    setTimeout(function() {
+      if (intro.style.display !== 'none') {
+        mostrarMenu();
+      }
+    }, 7000);
+
+    function mostrarMenu() {
+      intro.style.opacity = '0';
+      setTimeout(() => {
+        intro.style.display = 'none';
+        menu.style.display = 'block';
+      }, 500);
+    }
+
+    function activarSonido() {
+      video.muted = false;
+      video.currentTime = 0; // Reinicia el video para que escuchen desde el principio
+      video.play();
+      btnSonido.style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>
